@@ -26,35 +26,35 @@
 
     <div class="wrap" id="screen">
       <nav aria-label="Select a scene">
-        <a href="#drawbridge" aria-current="true">Drawbridge &amp; sailboat</a>
-        <a href="#crosswalk">School crosswalk</a>
+        <a href="#seesaw" aria-current="true">Playground seesaw</a>
+        <a href="#robot">Station helper robot</a>
         <a href="#boulder">Indoor bouldering</a>
       </nav>
 
-      <article id="drawbridge" data-key="437" data-start="16" data-length="32">
-        <h2>Can the director keep the bridge open for the sailboat?</h2>
+      <article id="seesaw" data-key="336" data-start="8" data-length="24">
+        <h2>Can two kids tip the seesaw cleanly across every cut?</h2>
         <div class="triptych">
-          <figure><video muted playsinline controls preload="metadata" poster="media/drawbridge-reference.jpg" src="media/drawbridge-reference.mp4" aria-label="3D reference showing the raised drawbridge leaves and the sailboat passing underneath."></video>
-            <figcaption><b>3D scene plan</b>Both leaves stay raised so the tall-masted sailboat clears the channel.</figcaption></figure>
-          <figure><video muted playsinline controls preload="metadata" poster="media/drawbridge-first.jpg" src="media/drawbridge-first.mp4" aria-label="First cut where the drawbridge resets closed with a blue car stuck on the rising span."></video>
-            <figcaption><b>First cut</b>Bridge snaps shut with a blue car stuck on the rising span, blocking the mast.</figcaption></figure>
-          <figure><video muted playsinline controls preload="metadata" poster="media/drawbridge-revised.jpg" src="media/drawbridge-revised.mp4" aria-label="Revised cut where both bridge leaves stay wide open as the sailboat glides cleanly through."></video>
-            <figcaption><b>Revised cut</b>Both leaves stay wide open as the sailboat glides cleanly through the channel.</figcaption></figure>
+          <figure><video muted playsinline controls preload="metadata" poster="media/seesaw-reference.jpg" src="media/seesaw-reference.mp4" aria-label="3D reference showing two children balancing and tipping the yellow seesaw."></video>
+            <figcaption><b>3D scene plan</b>Second child climbs onto the left seat so the seesaw tips down and lifts the right side.</figcaption></figure>
+          <figure><video muted playsinline controls preload="metadata" poster="media/seesaw-first.jpg" src="media/seesaw-first.mp4" aria-label="First cut of the seesaw before revision."></video>
+            <figcaption><b>First cut</b>Early cut loses balance timing and clarity around the seesaw pivot.</figcaption></figure>
+          <figure><video muted playsinline controls preload="metadata" poster="media/seesaw-revised.jpg" src="media/seesaw-revised.mp4" aria-label="Revised cut verified by dual human blind review showing clean seesaw physics."></video>
+            <figcaption><b>Revised cut</b>Both children sit cleanly together as the seesaw tips with natural balance.</figcaption></figure>
         </div>
-        <p class="note">At the <strong>18-second cut</strong>, the first generation loses temporal continuity and resets the bridge to a closed span with a car stranded on it. After inspecting its first cut, the director reshoots the sequence so the raised span and boat passage stay physically consistent.</p>
+        <p class="note"><strong>Dual-human verified:</strong> Starting from the 3D pivot trajectory, revising the shot locks in the weight transfer as the second child mounts the seesaw and lifts the opposite rider smoothly across all camera angles.</p>
       </article>
 
-      <article id="crosswalk" data-key="216" data-start="8" data-length="32" hidden>
-        <h2>Can the director frame the children crossing instead of traffic?</h2>
+      <article id="robot" data-key="432" data-start="12" data-length="24" hidden>
+        <h2>Can the helper robot return the dropped wallet cleanly?</h2>
         <div class="triptych">
-          <figure><video muted playsinline controls preload="metadata" poster="media/crosswalk-reference.jpg" src="media/crosswalk-reference.mp4" aria-label="3D scene showing the crossing guard with a red stop sign and two children on the zebra crossing."></video>
-            <figcaption><b>3D scene plan</b>Crossing guard raises the STOP sign while two children cross the zebra stripes.</figcaption></figure>
-          <figure><video muted playsinline controls preload="metadata" poster="media/crosswalk-first.jpg" src="media/crosswalk-first.mp4" aria-label="First cut pointing down the street at a glitched red-and-blue car while missing the children."></video>
-            <figcaption><b>First cut</b>Camera drifts onto a glitched red-blue car fusion and misses the crossing children.</figcaption></figure>
-          <figure><video muted playsinline controls preload="metadata" poster="media/crosswalk-revised.jpg" src="media/crosswalk-revised.mp4" aria-label="Revised cut cleanly framing the crossing guard and both children on the zebra crossing."></video>
-            <figcaption><b>Revised cut</b>Exact 3D framing: guard escorts both children across while traffic waits behind.</figcaption></figure>
+          <figure><video muted playsinline controls preload="metadata" poster="media/robot-reference.jpg" src="media/robot-reference.mp4" aria-label="3D reference showing the station robot handing the red wallet back to the seated traveler."></video>
+            <figcaption><b>3D scene plan</b>Robot rolls up to the bench and extends the dropped red wallet back to the traveler.</figcaption></figure>
+          <figure><video muted playsinline controls preload="metadata" poster="media/robot-first.jpg" src="media/robot-first.mp4" aria-label="First cut where the red wallet disappears or loses continuity during the handoff."></video>
+            <figcaption><b>First cut</b>Wallet continuity and handoff trajectory break between shots.</figcaption></figure>
+          <figure><video muted playsinline controls preload="metadata" poster="media/robot-revised.jpg" src="media/robot-revised.mp4" aria-label="Revised cut verified by dual human blind review showing the robot cleanly handing back the red wallet."></video>
+            <figcaption><b>Revised cut</b>Robot rolls over, holds up the red wallet, and returns it cleanly at the bench.</figcaption></figure>
         </div>
-        <p class="note">With <strong>scene-code and prompt revision</strong>, the agent locks onto the intended camera angle and brings the crossing guard, STOP sign, and both children back into clear view above the stopped traffic queue.</p>
+        <p class="note"><strong>Dual-human verified:</strong> Small-object handoffs across multiple cuts are notoriously fragile for video generators. Tracking the wallet in 3D lets the director keep the drop, pickup, and return physically coherent.</p>
       </article>
 
       <article id="boulder" data-key="523" data-start="16" data-length="32" hidden>
@@ -73,8 +73,8 @@
       <div id="controls" role="group" aria-label="Synchronized playback">
         <button id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8Z"/></svg><span>Play all</span></button>
         <button id="reset" type="button" aria-label="Play from the beginning" title="Play from the beginning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h2v16H5zm15 0v16L8 12Z"/></svg></button>
-        <div class="timeline"><input id="seek" type="range" aria-label="Film time" min="0" max="767" value="437" step="1"><span aria-hidden="true"></span></div>
-        <output id="time" for="seek" aria-live="off">0:18 / 0:32</output>
+        <div class="timeline"><input id="seek" type="range" aria-label="Film time" min="0" max="575" value="336" step="1"><span aria-hidden="true"></span></div>
+        <output id="time" for="seek" aria-live="off">0:14 / 0:24</output>
         <button id="cue" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="m12 3 9 9-9 9-9-9Z"/></svg>Key moment</button>
         <select id="rate" aria-label="Playback speed">
           <option value="0.25">0.25×</option><option value="0.5">0.5×</option><option selected value="1">1×</option>
