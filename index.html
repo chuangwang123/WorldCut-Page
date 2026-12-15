@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <title>WorldCut · Directing and revising generated films</title>
+  <meta name="description" content="Follow an action from a 3D scene into a generated film. Watch an AI director revisit the same shot after seeing its first cut.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="screen.css">
+  <script src="screen.js" defer></script>
+</head>
+<body>
+  <header class="wrap">
+    <span class="brand"><img width="32" height="32" src="assets/mark.svg" alt="">WorldCut</span>
+    <a href="#method">How it works <span aria-hidden="true">↓</span></a>
+  </header>
+  <main>
+    <section class="wrap opening">
+      <h1>Can an AI director<br>fix its own film<span>?</span></h1>
+      <p>An agent builds a scene in 3D and turns it into a film. After watching the first cut, it gets another chance to direct the action.</p>
+    </section>
+    <div class="wrap" id="screen">
+      <nav aria-label="Select a scene">
+        <a href="#trace" aria-current="true">The flying disc</a>
+        <a href="#claw">Claw machine</a>
+        <a href="#revision">Bouquet toss</a>
+      </nav>
+      <article id="trace" data-key="400" data-start="16" data-length="32">
+        <h2>Where did the extra disc come from?</h2>
+        <div class="triptych">
+          <figure><video muted playsinline preload="none" poster="media/disc-reference.jpg" src="media/disc-reference.mp4" aria-label="The dog carries one orange disc in the 3D scene."></video>
+            <figcaption><b>3D reference</b>The dog carries a single orange disc.</figcaption></figure>
+          <figure><video muted playsinline preload="none" poster="media/disc-first.jpg" src="media/disc-first.mp4" aria-label="A second orange disc appears on the grass in the first cut."></video>
+            <figcaption><b>First cut</b>Look at the grass in the lower right.</figcaption></figure>
+          <figure><video muted playsinline preload="none" poster="media/disc-revised.jpg" src="media/disc-revised.mp4" aria-label="The revised cut shows the disc in the dog’s mouth."></video>
+            <figcaption><b>Revised cut</b>Only the disc in the dog’s mouth is visible here.</figcaption></figure>
+        </div>
+        <p class="note">Both cuts used <strong>the same 3D reference</strong> for this shot. The extra disc appears in the generated footage. The agent reshot the scene, and the duplicate is gone at this moment.</p>
+      </article>
+      <article id="claw" data-key="330" data-start="11" data-length="24" hidden>
+        <h2>Can the claw let go of just one toy?</h2>
+        <div class="triptych">
+          <figure><video muted playsinline preload="none" poster="media/claw-reference.jpg" src="media/claw-reference.mp4" aria-label="A 3D claw machine with a bear and a duck."></video>
+            <figcaption><b>Revised 3D scene</b>Follow the toys as the claw lifts.</figcaption></figure>
+          <figure><video muted playsinline preload="none" poster="media/claw-first.jpg" src="media/claw-first.mp4" aria-label="The first cut of the claw reaching for the toys."></video>
+            <figcaption><b>First cut</b>Watch the claw’s grip on the bear.</figcaption></figure>
+          <figure><video muted playsinline preload="none" poster="media/claw-revised.jpg" src="media/claw-revised.mp4" aria-label="The revised cut of the claw lifting the toys."></video>
+            <figcaption><b>Revised cut</b>Look for the moment the duck slips away.</figcaption></figure>
+        </div>
+        <p class="note">The story depends on <strong>contact and release</strong>. The duck should fall while the bear stays in the claw. Slow down the films to see whether the grip, the drop and the camera angle tell the same story.</p>
+      </article>
+      <article id="revision" data-key="66" data-start="0" data-length="32" hidden>
+        <h2>What changes when the director can move the camera?</h2>
+        <div class="triptych">
+          <figure><video muted playsinline preload="none" poster="media/bouquet-first.jpg" src="media/bouquet-first.mp4" aria-label="The bride holds the bouquet in the first cut."></video>
+            <figcaption><b>Shared first cut</b>Find the bride and the guests behind her.</figcaption></figure>
+          <figure><video muted playsinline preload="none" poster="media/bouquet-first.jpg" src="media/bouquet-visual.mp4" aria-label="The revision with the 3D scene fixed keeps the opening shot."></video>
+            <figcaption><b>Prompts and first frames</b>The agent kept the opening and revised later shots.</figcaption></figure>
+          <figure><video muted playsinline preload="none" poster="media/bouquet-scene.jpg" src="media/bouquet-scene.mp4" aria-label="The revision with scene editing allowed changes the opening camera angle."></video>
+            <figcaption><b>Scene editing also allowed</b>The agent adjusted the camera and reshot the opening.</figcaption></figure>
+        </div>
+        <p class="note">Both revisions began with <strong>the same first cut</strong>. The opening shot stays identical in the first two views. Compare the framing in the third, then follow the bouquet through the rest of the film.</p>
+      </article>
+      <div id="controls" role="group" aria-label="Synchronized playback">
+        <button id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8Z"/></svg><span>Play all</span></button>
+        <button id="reset" type="button" aria-label="Play from the beginning" title="Play from the beginning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h2v16H5zm15 0v16L8 12Z"/></svg></button>
+        <div class="timeline"><input id="seek" type="range" aria-label="Film time" min="0" max="767" value="400" step="1"><span aria-hidden="true"></span></div>
+        <output id="time" for="seek" aria-live="off">0:16 / 0:32</output>
+        <button id="cue" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="m12 3 9 9-9 9-9-9Z"/></svg>Key moment</button>
+        <select id="rate" aria-label="Playback speed">
+          <option value="0.25">0.25×</option><option value="0.5">0.5×</option><option selected value="1">1×</option>
+        </select>
+      </div>
+      <div role="status" id="error"></div>
+      <noscript>Enable JavaScript to switch scenes and play the films together.</noscript>
+    </div>
+    <section class="wrap" id="method">
+      <h2>How it works</h2>
+      <div><h3>Stage one world</h3><p>The director writes code to place objects, animate the action and position cameras. Each shot sees the same underlying 3D world from a different angle.</p></div>
+      <div><h3>Generate the footage</h3><p>A video model uses the 3D motion, a prompt and a starting frame to create each shot. Objects can change appearance, disappear or multiply along the way.</p></div>
+      <div><h3>Revisit the cut</h3><p>The director can revise prompts and starting frames. With access to the scene code, it can also change motion or framing and render affected shots again.</p></div>
+    </section>
+  </main>
+  <footer class="wrap"><span>WorldCut</span><span>Films by WorldCut Contributors · CC BY 4.0 · Presented without audio</span></footer>
+</body>
+</html>
