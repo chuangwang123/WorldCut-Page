@@ -136,8 +136,8 @@
 
       <div class="results-grid">
         <div class="panel">
-          <h3>Stage 1 · Decoupled 3D Directing Capabilities</h3>
-          <p class="cap">Three independent Stage-1 capability axes — 3D trajectory execution, multi-shot camera framing, and surgical 3D scene editing — ranked by 3D Trajectory completion.</p>
+          <h3>Stage 1 · 3D Scene-Graph Directing</h3>
+          <p class="cap">Ranked by 3D Trajectory completion (all scripted object motions and interactions verified), alongside joint Action + Camera framing.</p>
           <div class="table-wrap">
             <table>
               <thead>
@@ -145,7 +145,6 @@
                   <th>Director</th>
                   <th class="num">3D Trajectory</th>
                   <th class="num">Action + Cam</th>
-                  <th class="num">3D Edit Fix</th>
                 </tr>
               </thead>
               <tbody>
@@ -153,54 +152,46 @@
                   <td><strong>Gemini 4 Neon</strong></td>
                   <td class="num bar-cell"><div class="bar-row"><span><strong>38.6%</strong></span><span class="bar"><i style="width:100%"></i></span></div></td>
                   <td class="num">20.5%</td>
-                  <td class="num"><strong>87.5%</strong></td>
                 </tr>
                 <tr class="highlight-row">
                   <td><strong>Claude Opus 5.5</strong></td>
                   <td class="num bar-cell"><div class="bar-row"><span><strong>33.3%</strong></span><span class="bar"><i style="width:86%"></i></span></div></td>
                   <td class="num"><strong>25.0%</strong></td>
-                  <td class="num"><strong>87.5%</strong></td>
                 </tr>
                 <tr class="highlight-row">
                   <td><strong>GPT-6.2 Astra</strong></td>
                   <td class="num bar-cell"><div class="bar-row"><span><strong>21.7%</strong></span><span class="bar"><i style="width:56%"></i></span></div></td>
                   <td class="num">13.0%</td>
-                  <td class="num">75.0%</td>
                 </tr>
                 <tr class="highlight-row">
                   <td><strong>GPT-6.2 Sol</strong></td>
                   <td class="num bar-cell"><div class="bar-row"><span><strong>20.0%</strong></span><span class="bar"><i style="width:52%"></i></span></div></td>
                   <td class="num">10.0%</td>
-                  <td class="num">50.0%</td>
                 </tr>
                 <tr>
                   <td><strong>DeepSeek V4.1 Flash</strong></td>
                   <td class="num bar-cell"><div class="bar-row"><span>16.2%</span><span class="bar teal"><i style="width:42%"></i></span></div></td>
                   <td class="num">2.7%</td>
-                  <td class="num">62.5%</td>
                 </tr>
                 <tr>
                   <td><strong>Kimi K3</strong></td>
                   <td class="num bar-cell"><div class="bar-row"><span>11.6%</span><span class="bar teal"><i style="width:30%"></i></span></div></td>
                   <td class="num">4.7%</td>
-                  <td class="num"><strong>87.5%</strong></td>
                 </tr>
                 <tr>
                   <td><strong>GLM 5.3 Flash</strong></td>
                   <td class="num bar-cell"><div class="bar-row"><span>6.8%</span><span class="bar teal"><i style="width:18%"></i></span></div></td>
                   <td class="num">2.3%</td>
-                  <td class="num">42.9%</td>
                 </tr>
                 <tr>
                   <td><strong>Grok 4.7</strong></td>
                   <td class="num bar-cell"><div class="bar-row"><span>4.5%</span><span class="bar teal"><i style="width:12%"></i></span></div></td>
                   <td class="num">0.0%</td>
-                  <td class="num">75.0%</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p class="panel-foot"><strong>Decoupled axes:</strong> <em>3D Trajectory</em> verifies all scripted object motions; <em>Action + Cam</em> adds multi-shot framing; <em>3D Edit Fix</em> measures surgical scene-code edits. Frame-level physics decay across duration is shown separately on the right.</p>
+          <p class="panel-foot"><strong>How to read:</strong> <em>3D Trajectory</em> verifies all scripted object motions and interactions; <em>Action + Cam</em> additionally requires multi-shot camera framing to succeed on the same film.</p>
         </div>
 
         <div class="panel">
