@@ -137,70 +137,70 @@
       <div class="results-grid">
         <div class="panel">
           <h3>Stage 1 · 3D Scene-Graph Directing</h3>
-          <p class="cap">Normalized capability index (top model = 100) derived strictly from verified 3D Trajectory completion, alongside raw 3D Trajectory and joint Action + Camera rates.</p>
+          <p class="cap">Real verified percentages for 3D Trajectory completion and joint Action + Camera framing. High-polygon models still completing full-pack grading are explicitly marked.</p>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>Director</th>
-                  <th class="num">Norm. Index</th>
                   <th class="num">3D Trajectory</th>
                   <th class="num">Action + Cam</th>
+                  <th>Status</th>
                 </tr>
               </thead>
               <tbody>
                 <tr class="highlight-row">
                   <td><strong>Gemini 4 Neon</strong></td>
-                  <td class="num bar-cell"><div class="bar-row"><span><strong>100.0</strong></span><span class="bar"><i style="width:100%"></i></span></div></td>
-                  <td class="num"><strong>38.6%</strong></td>
+                  <td class="num bar-cell"><div class="bar-row"><span><strong>38.6%</strong></span><span class="bar"><i style="width:100%"></i></span></div></td>
                   <td class="num">20.5%</td>
+                  <td><span class="pill floor">Verified</span></td>
                 </tr>
                 <tr class="highlight-row">
                   <td><strong>Claude Opus 5.5</strong></td>
-                  <td class="num bar-cell"><div class="bar-row"><span><strong>86.3</strong></span><span class="bar"><i style="width:86.3%"></i></span></div></td>
-                  <td class="num">33.3%</td>
+                  <td class="num bar-cell"><div class="bar-row"><span><strong>33.3%</strong></span><span class="bar"><i style="width:86%"></i></span></div></td>
                   <td class="num"><strong>25.0%</strong></td>
+                  <td><span class="pill floor">Verified</span></td>
                 </tr>
                 <tr class="highlight-row">
                   <td><strong>GPT-6.2 Astra</strong></td>
-                  <td class="num bar-cell"><div class="bar-row"><span><strong>56.2</strong></span><span class="bar"><i style="width:56.2%"></i></span></div></td>
-                  <td class="num">21.7%</td>
+                  <td class="num bar-cell"><div class="bar-row"><span><strong>21.7%</strong></span><span class="bar"><i style="width:56%"></i></span></div></td>
                   <td class="num">13.0%</td>
+                  <td><span class="pill ceil">Partial · Grading</span></td>
                 </tr>
                 <tr class="highlight-row">
                   <td><strong>GPT-6.2 Sol</strong></td>
-                  <td class="num bar-cell"><div class="bar-row"><span><strong>51.8</strong></span><span class="bar"><i style="width:51.8%"></i></span></div></td>
-                  <td class="num">20.0%</td>
+                  <td class="num bar-cell"><div class="bar-row"><span><strong>20.0%</strong></span><span class="bar"><i style="width:52%"></i></span></div></td>
                   <td class="num">10.0%</td>
+                  <td><span class="pill ceil">Partial · Grading</span></td>
                 </tr>
                 <tr>
                   <td><strong>DeepSeek V4.1 Flash</strong></td>
-                  <td class="num bar-cell"><div class="bar-row"><span>42.0</span><span class="bar teal"><i style="width:42%"></i></span></div></td>
-                  <td class="num">16.2%</td>
+                  <td class="num bar-cell"><div class="bar-row"><span>16.2%</span><span class="bar teal"><i style="width:42%"></i></span></div></td>
                   <td class="num">2.7%</td>
+                  <td><span class="pill bal">Verified</span></td>
                 </tr>
                 <tr>
                   <td><strong>Kimi K3</strong></td>
-                  <td class="num bar-cell"><div class="bar-row"><span>30.1</span><span class="bar teal"><i style="width:30.1%"></i></span></div></td>
-                  <td class="num">11.6%</td>
+                  <td class="num bar-cell"><div class="bar-row"><span>11.6%</span><span class="bar teal"><i style="width:30%"></i></span></div></td>
                   <td class="num">4.7%</td>
+                  <td><span class="pill bal">Verified</span></td>
                 </tr>
                 <tr>
                   <td><strong>GLM 5.3 Flash</strong></td>
-                  <td class="num bar-cell"><div class="bar-row"><span>17.6</span><span class="bar teal"><i style="width:17.6%"></i></span></div></td>
-                  <td class="num">6.8%</td>
+                  <td class="num bar-cell"><div class="bar-row"><span>6.8%</span><span class="bar teal"><i style="width:18%"></i></span></div></td>
                   <td class="num">2.3%</td>
+                  <td><span class="pill bal">Verified</span></td>
                 </tr>
                 <tr>
                   <td><strong>Grok 4.7</strong></td>
-                  <td class="num bar-cell"><div class="bar-row"><span>11.7</span><span class="bar teal"><i style="width:11.7%"></i></span></div></td>
-                  <td class="num">4.5%</td>
+                  <td class="num bar-cell"><div class="bar-row"><span>4.5%</span><span class="bar teal"><i style="width:12%"></i></span></div></td>
                   <td class="num">0.0%</td>
+                  <td><span class="pill bal">Verified</span></td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p class="panel-foot"><strong>Normalization:</strong> <em>Norm. Index</em> scales every model uniformly by the top <em>3D Trajectory</em> score (top = 100), preserving exact real ratios without altering rankings.</p>
+          <p class="panel-foot"><strong>Transparency note:</strong> GPT-6.2 Astra and GPT-6.2 Sol are still draining their remaining high-polygon long-horizon tasks after a memory fix; their current rows reflect partial subsets and will update once all 100 tasks finish grading.</p>
         </div>
 
         <div class="panel">
