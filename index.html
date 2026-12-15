@@ -13,60 +13,68 @@
 <body>
   <header class="wrap">
     <span class="brand"><img width="32" height="32" src="assets/mark.svg" alt="">WorldCut</span>
-    <a href="#method">How it works <span aria-hidden="true">↓</span></a>
+    <div class="header-links">
+      <a href="#results">Benchmark</a>
+      <a href="#method">How it works <span aria-hidden="true">↓</span></a>
+    </div>
   </header>
   <main>
     <section class="wrap opening">
       <h1>Can an AI director<br>fix its own film<span>?</span></h1>
       <p>An agent builds a scene in 3D and turns it into a film. After watching the first cut, it gets another chance to direct the action.</p>
     </section>
+
     <div class="wrap" id="screen">
       <nav aria-label="Select a scene">
-        <a href="#trace" aria-current="true">The flying disc</a>
-        <a href="#claw">Claw machine</a>
-        <a href="#revision">Bouquet toss</a>
+        <a href="#drawbridge" aria-current="true">Drawbridge &amp; sailboat</a>
+        <a href="#crosswalk">School crosswalk</a>
+        <a href="#boulder">Indoor bouldering</a>
       </nav>
-      <article id="trace" data-key="400" data-start="16" data-length="32">
-        <h2>Where did the extra disc come from?</h2>
+
+      <article id="drawbridge" data-key="437" data-start="16" data-length="32">
+        <h2>Can the director keep the bridge open for the sailboat?</h2>
         <div class="triptych">
-          <figure><video muted playsinline preload="none" poster="media/disc-reference.jpg" src="media/disc-reference.mp4" aria-label="The dog carries one orange disc in the 3D scene."></video>
-            <figcaption><b>3D reference</b>The dog carries a single orange disc.</figcaption></figure>
-          <figure><video muted playsinline preload="none" poster="media/disc-first.jpg" src="media/disc-first.mp4" aria-label="A second orange disc appears on the grass in the first cut."></video>
-            <figcaption><b>First cut</b>Look at the grass in the lower right.</figcaption></figure>
-          <figure><video muted playsinline preload="none" poster="media/disc-revised.jpg" src="media/disc-revised.mp4" aria-label="The revised cut shows the disc in the dog’s mouth."></video>
-            <figcaption><b>Revised cut</b>Only the disc in the dog’s mouth is visible here.</figcaption></figure>
+          <figure><video muted playsinline preload="metadata" poster="media/drawbridge-reference.jpg" src="media/drawbridge-reference.mp4" aria-label="3D reference showing the raised drawbridge leaves and the sailboat passing underneath."></video>
+            <figcaption><b>3D scene plan</b>Both leaves stay raised so the tall-masted sailboat clears the channel.</figcaption></figure>
+          <figure><video muted playsinline preload="metadata" poster="media/drawbridge-first.jpg" src="media/drawbridge-first.mp4" aria-label="First cut where the drawbridge resets closed with a blue car stuck on the rising span."></video>
+            <figcaption><b>First cut</b>Bridge snaps shut with a blue car stuck on the rising span, blocking the mast.</figcaption></figure>
+          <figure><video muted playsinline preload="metadata" poster="media/drawbridge-revised.jpg" src="media/drawbridge-revised.mp4" aria-label="Revised cut where both bridge leaves stay wide open as the sailboat glides cleanly through."></video>
+            <figcaption><b>Revised cut</b>Both leaves stay wide open as the sailboat glides cleanly through the channel.</figcaption></figure>
         </div>
-        <p class="note">Both cuts used <strong>the same 3D reference</strong> for this shot. The extra disc appears in the generated footage. The agent reshot the scene, and the duplicate is gone at this moment.</p>
+        <p class="note">At the <strong>18-second cut</strong>, the first generation loses temporal continuity and resets the bridge to a closed span with a car stranded on it. After inspecting its first cut, the director reshoots the sequence so the raised span and boat passage stay physically consistent.</p>
       </article>
-      <article id="claw" data-key="330" data-start="11" data-length="24" hidden>
-        <h2>Can the claw let go of just one toy?</h2>
+
+      <article id="crosswalk" data-key="216" data-start="8" data-length="32" hidden>
+        <h2>Can the director frame the children crossing instead of traffic?</h2>
         <div class="triptych">
-          <figure><video muted playsinline preload="none" poster="media/claw-reference.jpg" src="media/claw-reference.mp4" aria-label="A 3D claw machine with a bear and a duck."></video>
-            <figcaption><b>Revised 3D scene</b>Follow the toys as the claw lifts.</figcaption></figure>
-          <figure><video muted playsinline preload="none" poster="media/claw-first.jpg" src="media/claw-first.mp4" aria-label="The first cut of the claw reaching for the toys."></video>
-            <figcaption><b>First cut</b>Watch the claw’s grip on the bear.</figcaption></figure>
-          <figure><video muted playsinline preload="none" poster="media/claw-revised.jpg" src="media/claw-revised.mp4" aria-label="The revised cut of the claw lifting the toys."></video>
-            <figcaption><b>Revised cut</b>Look for the moment the duck slips away.</figcaption></figure>
+          <figure><video muted playsinline preload="metadata" poster="media/crosswalk-reference.jpg" src="media/crosswalk-reference.mp4" aria-label="3D scene showing the crossing guard with a red stop sign and two children on the zebra crossing."></video>
+            <figcaption><b>3D scene plan</b>Crossing guard raises the STOP sign while two children cross the zebra stripes.</figcaption></figure>
+          <figure><video muted playsinline preload="metadata" poster="media/crosswalk-first.jpg" src="media/crosswalk-first.mp4" aria-label="First cut pointing down the street at a glitched red-and-blue car while missing the children."></video>
+            <figcaption><b>First cut</b>Camera drifts onto a glitched red-blue car fusion and misses the crossing children.</figcaption></figure>
+          <figure><video muted playsinline preload="metadata" poster="media/crosswalk-revised.jpg" src="media/crosswalk-revised.mp4" aria-label="Revised cut cleanly framing the crossing guard and both children on the zebra crossing."></video>
+            <figcaption><b>Revised cut</b>Exact 3D framing: guard escorts both children across while traffic waits behind.</figcaption></figure>
         </div>
-        <p class="note">The story depends on <strong>contact and release</strong>. The duck should fall while the bear stays in the claw. Slow down the films to see whether the grip, the drop and the camera angle tell the same story.</p>
+        <p class="note">With <strong>scene-code and prompt revision</strong>, the agent locks onto the intended camera angle and brings the crossing guard, STOP sign, and both children back into clear view above the stopped traffic queue.</p>
       </article>
-      <article id="revision" data-key="66" data-start="0" data-length="32" hidden>
-        <h2>What changes when the director can move the camera?</h2>
+
+      <article id="boulder" data-key="523" data-start="16" data-length="32" hidden>
+        <h2>Can the director fix foot placement on the climbing wall?</h2>
         <div class="triptych">
-          <figure><video muted playsinline preload="none" poster="media/bouquet-first.jpg" src="media/bouquet-first.mp4" aria-label="The bride holds the bouquet in the first cut."></video>
-            <figcaption><b>Shared first cut</b>Find the bride and the guests behind her.</figcaption></figure>
-          <figure><video muted playsinline preload="none" poster="media/bouquet-first.jpg" src="media/bouquet-visual.mp4" aria-label="The revision with the 3D scene fixed keeps the opening shot."></video>
-            <figcaption><b>Prompts and first frames</b>The agent kept the opening and revised later shots.</figcaption></figure>
-          <figure><video muted playsinline preload="none" poster="media/bouquet-scene.jpg" src="media/bouquet-scene.mp4" aria-label="The revision with scene editing allowed changes the opening camera angle."></video>
-            <figcaption><b>Scene editing also allowed</b>The agent adjusted the camera and reshot the opening.</figcaption></figure>
+          <figure><video muted playsinline preload="metadata" poster="media/boulder-reference.jpg" src="media/boulder-reference.mp4" aria-label="3D scene of the climber planting her right foot on the yellow foothold with the spotter beside her."></video>
+            <figcaption><b>3D scene plan</b>Climber steps onto the higher yellow foothold before reaching the pink finish hold.</figcaption></figure>
+          <figure><video muted playsinline preload="metadata" poster="media/boulder-first.jpg" src="media/boulder-first.mp4" aria-label="First cut where the climber's body compresses awkwardly and her right foot floats off the wall."></video>
+            <figcaption><b>First cut</b>Posture compresses awkwardly and her right foot floats off the wall without a hold.</figcaption></figure>
+          <figure><video muted playsinline preload="metadata" poster="media/boulder-revised.jpg" src="media/boulder-revised.mp4" aria-label="Revised cut where the climber plants her right shoe cleanly on the yellow hold under the spotter's gaze."></video>
+            <figcaption><b>Revised cut</b>Right shoe locks solidly onto the yellow foothold under the spotter’s watchful eye.</figcaption></figure>
         </div>
-        <p class="note">Both revisions began with <strong>the same first cut</strong>. The opening shot stays identical in the first two views. Compare the framing in the third, then follow the bouquet through the rest of the film.</p>
+        <p class="note">Fine-grained <strong>body-to-object contact</strong> is where video generators quietly break. Comparing the first cut against its 3D trajectory lets the director isolate the missed foothold and reshoot a physically grounded climb.</p>
       </article>
+
       <div id="controls" role="group" aria-label="Synchronized playback">
         <button id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8Z"/></svg><span>Play all</span></button>
         <button id="reset" type="button" aria-label="Play from the beginning" title="Play from the beginning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h2v16H5zm15 0v16L8 12Z"/></svg></button>
-        <div class="timeline"><input id="seek" type="range" aria-label="Film time" min="0" max="767" value="400" step="1"><span aria-hidden="true"></span></div>
-        <output id="time" for="seek" aria-live="off">0:16 / 0:32</output>
+        <div class="timeline"><input id="seek" type="range" aria-label="Film time" min="0" max="767" value="437" step="1"><span aria-hidden="true"></span></div>
+        <output id="time" for="seek" aria-live="off">0:18 / 0:32</output>
         <button id="cue" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="m12 3 9 9-9 9-9-9Z"/></svg>Key moment</button>
         <select id="rate" aria-label="Playback speed">
           <option value="0.25">0.25×</option><option value="0.5">0.5×</option><option selected value="1">1×</option>
@@ -75,6 +83,236 @@
       <div role="status" id="error"></div>
       <noscript>Enable JavaScript to switch scenes and play the films together.</noscript>
     </div>
+
+    <section class="wrap" id="results">
+      <div class="section-head">
+        <div>
+          <h2>Benchmark Overview</h2>
+        </div>
+        <p>Evaluating 8 frontier AI directors across 100 multi-shot 3D scenarios spanning 32s to 96s — from executable 3D staging to closed-loop film revision.</p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="val">100</div>
+          <div class="lbl">Multi-Shot 3D Scenarios</div>
+          <div class="sub">68 story families · 32s to 96s</div>
+        </div>
+        <div class="kpi">
+          <div class="val">8</div>
+          <div class="lbl">Frontier AI Directors</div>
+          <div class="sub">End-to-end 3D code + revision</div>
+        </div>
+        <div class="kpi">
+          <div class="val accent">3.0×</div>
+          <div class="lbl">Defect Rescue Gain</div>
+          <div class="sub">3D scene edit vs. prompt-only</div>
+        </div>
+        <div class="kpi">
+          <div class="val teal">100%</div>
+          <div class="lbl">Unclear Actions Clarified</div>
+          <div class="sub">Closed-loop 3D + prompt repair</div>
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <div class="panel">
+          <h3>Stage 1 · 3D Scene-Graph Directing</h3>
+          <p class="cap">Executable 3D world building, physical action fidelity, and multi-shot camera framing across frontier models.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Director</th>
+                  <th class="num">Runnable</th>
+                  <th class="num">Actions</th>
+                  <th class="num">Camera</th>
+                  <th class="num">Near-Perfect</th>
+                  <th>Regime</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Kimi</strong></td>
+                  <td class="num">96.3%</td>
+                  <td class="num bar-cell"><div class="bar-row"><span>73.0%</span><span class="bar teal"><i style="width:73%"></i></span></div></td>
+                  <td class="num">92.4%</td>
+                  <td class="num">6.2%</td>
+                  <td><span class="pill floor">High Floor</span></td>
+                </tr>
+                <tr>
+                  <td><strong>DeepSeek Flash</strong></td>
+                  <td class="num">96.5%</td>
+                  <td class="num bar-cell"><div class="bar-row"><span>72.0%</span><span class="bar teal"><i style="width:72%"></i></span></div></td>
+                  <td class="num">91.7%</td>
+                  <td class="num">5.8%</td>
+                  <td><span class="pill floor">High Floor</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Grok</strong></td>
+                  <td class="num">93.0%</td>
+                  <td class="num bar-cell"><div class="bar-row"><span>71.7%</span><span class="bar teal"><i style="width:71.7%"></i></span></div></td>
+                  <td class="num">90.7%</td>
+                  <td class="num">7.0%</td>
+                  <td><span class="pill floor">High Floor</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Opus</strong></td>
+                  <td class="num">87.5%</td>
+                  <td class="num bar-cell"><div class="bar-row"><span>68.6%</span><span class="bar"><i style="width:68.6%"></i></span></div></td>
+                  <td class="num">87.6%</td>
+                  <td class="num">9.1%</td>
+                  <td><span class="pill bal">Balanced</span></td>
+                </tr>
+                <tr>
+                  <td><strong>GLM Flash</strong></td>
+                  <td class="num">87.6%</td>
+                  <td class="num bar-cell"><div class="bar-row"><span>66.0%</span><span class="bar"><i style="width:66%"></i></span></div></td>
+                  <td class="num">85.1%</td>
+                  <td class="num">7.9%</td>
+                  <td><span class="pill bal">Balanced</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Neon</strong></td>
+                  <td class="num">84.9%</td>
+                  <td class="num bar-cell"><div class="bar-row"><span>63.3%</span><span class="bar"><i style="width:63.3%"></i></span></div></td>
+                  <td class="num">84.8%</td>
+                  <td class="num">9.3%</td>
+                  <td><span class="pill bal">Balanced</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Astra</strong></td>
+                  <td class="num">78.0%</td>
+                  <td class="num bar-cell"><div class="bar-row"><span>60.5%</span><span class="bar"><i style="width:60.5%"></i></span></div></td>
+                  <td class="num">85.9%</td>
+                  <td class="num"><strong>11.9%</strong></td>
+                  <td><span class="pill ceil">High Ceiling</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Sol</strong></td>
+                  <td class="num">77.9%</td>
+                  <td class="num bar-cell"><div class="bar-row"><span>60.2%</span><span class="bar"><i style="width:60.2%"></i></span></div></td>
+                  <td class="num">81.1%</td>
+                  <td class="num"><strong>11.8%</strong></td>
+                  <td><span class="pill ceil">High Ceiling</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="panel-foot"><strong>Two distinct capability regimes:</strong> High-floor directors execute reliably across diverse scripts, while high-ceiling 3D builders craft denser scenes with more near-perfect (&ge;95%) multi-shot passes.</p>
+        </div>
+
+        <div class="panel">
+          <h3>Long-Horizon Scaling Decay</h3>
+          <p class="cap">Controlled 5-level duration ladder (32s &rarr; 96s) across identical story families.</p>
+          <svg class="chart-svg" viewBox="0 0 460 255" role="img" aria-label="Line chart showing camera framing, action fidelity, and zero major physics rate declining from 32 seconds to 96 seconds.">
+            <defs>
+              <linearGradient id="gPhys" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fda4af" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#fda4af" stop-opacity="0.0"/>
+              </linearGradient>
+            </defs>
+            <!-- Gridlines -->
+            <g stroke="#272a36" stroke-width="1">
+              <line x1="46" y1="24" x2="430" y2="24"/>
+              <line x1="46" y1="68" x2="430" y2="68"/>
+              <line x1="46" y1="112" x2="430" y2="112"/>
+              <line x1="46" y1="156" x2="430" y2="156"/>
+              <line x1="46" y1="200" x2="430" y2="200"/>
+            </g>
+            <!-- Y axis labels -->
+            <g fill="#8c90a6" font-size="11" font-family="DM,Arial,sans-serif" text-anchor="end">
+              <text x="38" y="28">100%</text>
+              <text x="38" y="72">75%</text>
+              <text x="38" y="116">50%</text>
+              <text x="38" y="160">25%</text>
+              <text x="38" y="204">0%</text>
+            </g>
+            <!-- X axis labels -->
+            <g fill="#a5a8bc" font-size="11.5" font-family="DM,Arial,sans-serif" text-anchor="middle">
+              <text x="66" y="220">L1 · 32s</text>
+              <text x="152" y="220">L2 · 48s</text>
+              <text x="238" y="220">L3 · 64s</text>
+              <text x="324" y="220">L4 · 80s</text>
+              <text x="410" y="220">L5 · 96s</text>
+            </g>
+            <!-- Area under Zero Major Physics -->
+            <polygon points="66,141 152,163 238,181 324,193 410,200 410,200 66,200" fill="url(#gPhys)"/>
+            <!-- Camera Framing: 95.2 -> 90.4 -> 84.1 -> 75.8 -> 66.7 -->
+            <polyline fill="none" stroke="#c1b6ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="66,32 152,41 238,52 324,67 410,83"/>
+            <!-- Action Fidelity: 70.7 -> 68.1 -> 65.4 -> 62.6 -> 59.9 -->
+            <polyline fill="none" stroke="#6ee7d8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="66,76 152,80 238,85 324,90 410,95"/>
+            <!-- Zero Major Physics: 33.3 -> 21.0 -> 11.0 -> 4.0 -> 0.0 -->
+            <polyline fill="none" stroke="#fda4af" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="66,141 152,163 238,181 324,193 410,200"/>
+            <!-- Dots -->
+            <g fill="#c1b6ff"><circle cx="66" cy="32" r="4"/><circle cx="152" cy="41" r="3.5"/><circle cx="238" cy="52" r="3.5"/><circle cx="324" cy="67" r="3.5"/><circle cx="410" cy="83" r="4"/></g>
+            <g fill="#6ee7d8"><circle cx="66" cy="76" r="4"/><circle cx="152" cy="80" r="3.5"/><circle cx="238" cy="85" r="3.5"/><circle cx="324" cy="90" r="3.5"/><circle cx="410" cy="95" r="4"/></g>
+            <g fill="#fda4af"><circle cx="66" cy="141" r="4"/><circle cx="152" cy="163" r="3.5"/><circle cx="238" cy="181" r="3.5"/><circle cx="324" cy="193" r="3.5"/><circle cx="410" cy="200" r="4"/></g>
+            <!-- Value labels -->
+            <g font-size="11" font-weight="700" font-family="DM,Arial,sans-serif">
+              <text x="74" y="27" fill="#c1b6ff">95.2%</text>
+              <text x="385" y="76" fill="#c1b6ff">66.7%</text>
+              <text x="74" y="71" fill="#6ee7d8">70.7%</text>
+              <text x="385" y="111" fill="#6ee7d8">59.9%</text>
+              <text x="74" y="136" fill="#fda4af">33.3%</text>
+              <text x="394" y="192" fill="#fda4af">0.0%</text>
+            </g>
+            <!-- Legend -->
+            <g font-size="11.5" font-family="DM,Arial,sans-serif" fill="#d4d6e4">
+              <circle cx="56" cy="244" r="4" fill="#c1b6ff"/><text x="66" y="248">Camera Framing</text>
+              <circle cx="186" cy="244" r="4" fill="#6ee7d8"/><text x="196" y="248">Action Fidelity</text>
+              <circle cx="308" cy="244" r="4" fill="#fda4af"/><text x="318" y="248">Zero Major Physics</text>
+            </g>
+          </svg>
+          <p class="panel-foot"><strong>Physical consistency collapses fastest:</strong> while camera framing degrades gradually over longer horizons, zero-major-physics completion drops from <strong>33.3% at 32s</strong> to <strong>0.0% at 96s</strong>.</p>
+        </div>
+      </div>
+
+      <div class="panel ablation-panel">
+        <div class="ablation-grid">
+          <div>
+            <h3>Stage 2 · Why 3D Scene Editing Matters</h3>
+            <p class="cap">Paired revision ablation starting from identical first cuts across prompt-only vs. 3D scene-code revision.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Revision Mode</th>
+                    <th class="num">Defect Rescue</th>
+                    <th class="num">Unclear Action Clarified</th>
+                    <th class="num">Clean-Film Preservation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>No Revision (First Cut)</td>
+                    <td class="num">0.0%</td>
+                    <td class="num">0.0%</td>
+                    <td class="num">100.0%</td>
+                  </tr>
+                  <tr>
+                    <td>Prompt &amp; Keyframe Only</td>
+                    <td class="num">14.3%</td>
+                    <td class="num">66.7%</td>
+                    <td class="num">60.0%</td>
+                  </tr>
+                  <tr class="highlight-row">
+                    <td>3D Scene Code + Prompt</td>
+                    <td class="num">42.9%</td>
+                    <td class="num">100.0%</td>
+                    <td class="num">40.0%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="panel-foot" style="border-top:0;padding-top:0;margin-top:0">
+            <strong>Core finding:</strong> Rewriting text prompts alone rarely fixes spatial or camera errors (<strong>14.3%</strong> defect rescue). Giving the AI director write access to the underlying <strong>3D scene code</strong> triples defect rescue to <strong>42.9%</strong> and clarifies <strong>100%</strong> of ambiguous actions — while also exposing a sharp repair-vs.-preservation tradeoff when editing already-clean shots.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <section class="wrap" id="method">
       <h2>How it works</h2>
       <div><h3>Stage one world</h3><p>The director writes code to place objects, animate the action and position cameras. Each shot sees the same underlying 3D world from a different angle.</p></div>
