@@ -137,79 +137,79 @@
       <div class="results-grid">
         <div class="panel">
           <h3>Stage 1 · 3D Scene-Graph Directing</h3>
-          <p class="cap">Ranked by matched-script pairwise win rate, alongside 3D trajectory accuracy, physics-clean rate, and surgical 3D editing.</p>
+          <p class="cap">Ranked by joint Action + Camera completion (all required actions and camera checks passing together on the same script), alongside full-action completion, physics-clean rate, and strict full-film pass.</p>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>Director</th>
-                  <th class="num">Win Rate</th>
-                  <th class="num">3D Trajectory</th>
+                  <th class="num">Action + Camera</th>
+                  <th class="num">Full Actions</th>
                   <th class="num">Physics-Clean</th>
-                  <th class="num">3D Editing</th>
+                  <th class="num">Strict Full-Film</th>
                 </tr>
               </thead>
               <tbody>
                 <tr class="highlight-row">
-                  <td><strong>Gemini 4 Neon</strong></td>
-                  <td class="num bar-cell"><div class="bar-row"><span><strong>77.7%</strong></span><span class="bar"><i style="width:77.7%"></i></span></div></td>
-                  <td class="num"><strong>82.5%</strong></td>
-                  <td class="num"><strong>35.6%</strong></td>
-                  <td class="num"><strong>75.0%</strong></td>
+                  <td><strong>Claude Opus 5.5</strong></td>
+                  <td class="num bar-cell"><div class="bar-row"><span><strong>25.0%</strong></span><span class="bar"><i style="width:100%"></i></span></div></td>
+                  <td class="num">33.3%</td>
+                  <td class="num">31.2%</td>
+                  <td class="num">6.2%</td>
                 </tr>
                 <tr class="highlight-row">
-                  <td><strong>Claude Opus 5.5</strong></td>
-                  <td class="num bar-cell"><div class="bar-row"><span><strong>68.5%</strong></span><span class="bar"><i style="width:68.5%"></i></span></div></td>
-                  <td class="num">79.3%</td>
-                  <td class="num">31.2%</td>
-                  <td class="num"><strong>75.0%</strong></td>
+                  <td><strong>Gemini 4 Neon</strong></td>
+                  <td class="num bar-cell"><div class="bar-row"><span><strong>20.5%</strong></span><span class="bar"><i style="width:82%"></i></span></div></td>
+                  <td class="num"><strong>38.6%</strong></td>
+                  <td class="num"><strong>35.6%</strong></td>
+                  <td class="num">3.4%</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td><strong>GPT-6.2 Astra</strong></td>
+                  <td class="num bar-cell"><div class="bar-row"><span><strong>13.0%</strong></span><span class="bar"><i style="width:52%"></i></span></div></td>
+                  <td class="num">21.7%</td>
+                  <td class="num">7.9%</td>
+                  <td class="num">5.3%</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td><strong>GPT-6.2 Sol</strong></td>
+                  <td class="num bar-cell"><div class="bar-row"><span><strong>10.0%</strong></span><span class="bar"><i style="width:40%"></i></span></div></td>
+                  <td class="num">20.0%</td>
+                  <td class="num">15.9%</td>
+                  <td class="num"><strong>6.8%</strong></td>
                 </tr>
                 <tr>
                   <td><strong>Kimi K3</strong></td>
-                  <td class="num bar-cell"><div class="bar-row"><span>59.7%</span><span class="bar teal"><i style="width:59.7%"></i></span></div></td>
-                  <td class="num">68.2%</td>
+                  <td class="num bar-cell"><div class="bar-row"><span>4.7%</span><span class="bar teal"><i style="width:19%"></i></span></div></td>
+                  <td class="num">11.6%</td>
                   <td class="num">12.1%</td>
-                  <td class="num"><strong>75.0%</strong></td>
+                  <td class="num">0.0%</td>
                 </tr>
                 <tr>
                   <td><strong>DeepSeek V4.1 Flash</strong></td>
-                  <td class="num bar-cell"><div class="bar-row"><span>47.2%</span><span class="bar teal"><i style="width:47.2%"></i></span></div></td>
-                  <td class="num">70.2%</td>
+                  <td class="num bar-cell"><div class="bar-row"><span>2.7%</span><span class="bar teal"><i style="width:11%"></i></span></div></td>
+                  <td class="num">16.2%</td>
                   <td class="num">9.6%</td>
-                  <td class="num">62.5%</td>
-                </tr>
-                <tr>
-                  <td><strong>GPT-6.2 Sol</strong></td>
-                  <td class="num bar-cell"><div class="bar-row"><span>46.4%</span><span class="bar"><i style="width:46.4%"></i></span></div></td>
-                  <td class="num">47.6%</td>
-                  <td class="num">15.9%</td>
-                  <td class="num">37.5%</td>
-                </tr>
-                <tr>
-                  <td><strong>GPT-6.2 Astra</strong></td>
-                  <td class="num bar-cell"><div class="bar-row"><span>39.7%</span><span class="bar"><i style="width:39.7%"></i></span></div></td>
-                  <td class="num">50.3%</td>
-                  <td class="num">7.9%</td>
-                  <td class="num">50.0%</td>
+                  <td class="num">0.0%</td>
                 </tr>
                 <tr>
                   <td><strong>GLM 5.3 Flash</strong></td>
-                  <td class="num bar-cell"><div class="bar-row"><span>31.2%</span><span class="bar teal"><i style="width:31.2%"></i></span></div></td>
-                  <td class="num">60.0%</td>
+                  <td class="num bar-cell"><div class="bar-row"><span>2.3%</span><span class="bar teal"><i style="width:9%"></i></span></div></td>
+                  <td class="num">6.8%</td>
                   <td class="num">8.5%</td>
-                  <td class="num">42.9%</td>
+                  <td class="num">0.0%</td>
                 </tr>
                 <tr>
                   <td><strong>Grok 4.7</strong></td>
-                  <td class="num bar-cell"><div class="bar-row"><span>29.5%</span><span class="bar teal"><i style="width:29.5%"></i></span></div></td>
-                  <td class="num">70.2%</td>
+                  <td class="num bar-cell"><div class="bar-row"><span>0.0%</span><span class="bar teal"><i style="width:0%"></i></span></div></td>
+                  <td class="num">4.5%</td>
                   <td class="num">19.4%</td>
-                  <td class="num">62.5%</td>
+                  <td class="num">0.0%</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p class="panel-foot"><strong>How to read:</strong> <em>Win Rate</em> compares models head-to-head on identical scripts; <em>3D Trajectory</em> verifies object motion paths; <em>Physics-Clean</em> requires zero major clipping, floating, or teleporting across the entire film.</p>
+          <p class="panel-foot"><strong>How to read:</strong> Filmmaking requires simultaneous execution, not partial credit. On <em>Action + Camera</em> joint completion and <em>Strict Full-Film</em> pass, the four frontier models (Opus, Neon, Astra, Sol) cleanly form the top tier (10–25% joint pass; 3.4–6.8% strict pass), while all other models drop below 5% joint and 0.0% strict pass.</p>
         </div>
 
         <div class="panel">
