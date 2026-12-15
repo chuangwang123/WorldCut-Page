@@ -22,44 +22,33 @@ function display(frame) {
   seek.setAttribute('aria-valuetext', (clamped / fps).toFixed(2) + ' seconds');
 }
 
-function ensureLoaded(v) {
-  if (v.readyState >= 1) return Promise.resolve();
-  return new Promise((resolve, reject) => {
-    const onOk = () => { cleanup(); resolve(); };
-    const onErr = () => { cleanup(); reject(new Error('media load error')); };
-    const cleanup = () => {
-      v.removeEventListener('loadedmetadata', onOk);
-      v.removeEventListener('canplay', onOk);
-      v.removeEventListener('error', onErr);
-    };
-    v.addEventListener('loadedmetadata', onOk, { once: true });
-    v.addEventListener('canplay', onOk, { once: true });
-    v.addEventListener('error', onErr, { once: true });
-    if (v.preload === 'none') v.preload = 'auto';
+function seekVideo(v, targetSec) {
+  const apply = () => {
+    const maxT = Number.isFinite(v.duration) && v.duration > 0 ? Math.max(0, v.duration - 0.05) : targetSec;
+    try { v.currentTime = Math.min(targetSec, maxT); } catch {}
+  };
+  if (v.readyState >= 1) {
+    apply();
+  } else {
+    v.addEventListener('loadedmetadata', apply, { once: true });
     v.load();
-  });
+  }
 }
 
-async function align(frame) {
-  const run = attempt;
+function align(frame) {
   display(frame);
   loaded = true;
   const target = (frame + 0.04) / fps;
-  await Promise.all(videos.map(async v => {
-    try {
-      await ensureLoaded(v);
-      if (attempt !== run) return;
-      const maxT = Number.isFinite(v.duration) && v.duration > 0 ? Math.max(0, v.duration - 0.05) : target;
-      v.currentTime = Math.min(target, maxT);
-    } catch {}
-  }));
+  for (const v of videos) seekVideo(v, target);
 }
 
 function pause() {
   attempt++;
   active = false;
   cancelAnimationFrame(request);
-  for (const v of videos) v.pause();
+  for (const v of videos) {
+    try { v.pause(); } catch {}
+  }
   play.querySelector('span').textContent = 'Play all';
   play.querySelector('path').setAttribute('d', 'M6 4v16l14-8Z');
 }
@@ -78,42 +67,48 @@ function sync() {
   if (!lead.seeking && lead.readyState >= 2) {
     display(Math.floor(lead.currentTime * fps));
     for (const v of videos.slice(1)) {
-      if (!v.seeking && v.readyState >= 3 && Math.abs(lead.currentTime - v.currentTime) > 0.16) {
-        v.currentTime = lead.currentTime;
+      if (!v.seeking && v.readyState >= 3 && Math.abs(lead.currentTime - v.currentTime) > 0.22) {
+        try { v.currentTime = lead.currentTime; } catch {}
       }
     }
   }
   request = requestAnimationFrame(sync);
 }
 
-async function start(frame) {
+function start(frame) {
   pause();
   const run = attempt;
   active = true;
+  loaded = true;
   setStatus('Loading synchronized views…');
   play.querySelector('span').textContent = 'Pause';
   play.querySelector('path').setAttribute('d', 'M6 4h4v16H6zm8 0h4v16h-4Z');
-  try {
-    await align(frame);
-    if (attempt !== run) return;
-    await Promise.all(videos.map(v => {
-      v.playbackRate = +rate.value;
-      return v.play();
-    }));
+  display(frame);
+  const target = (frame + 0.04) / fps;
+  const plays = videos.map(v => {
+    v.muted = true;
+    v.playbackRate = +rate.value;
+    if (v.readyState >= 1) {
+      try { v.currentTime = target; } catch {}
+    } else {
+      v.addEventListener('loadedmetadata', () => {
+        if (attempt === run) {
+          try { v.currentTime = target; } catch {}
+        }
+      }, { once: true });
+    }
+    const p = v.play();
+    return p && typeof p.then === 'function' ? p : Promise.resolve();
+  });
+  Promise.all(plays).then(() => {
     if (attempt !== run) return;
     setStatus('');
     sync();
-  } catch {
+  }).catch(() => {
     if (attempt !== run) return;
     pause();
-    setStatus('Playback interrupted. Select Play all to retry.');
-  }
-}
-
-function bindVideoClicks() {
-  for (const v of videos) {
-    v.onclick = () => play.click();
-  }
+    setStatus('Tap Play all or play any clip directly.');
+  });
 }
 
 function choose() {
@@ -126,7 +121,6 @@ function choose() {
     link.setAttribute('aria-current', String(link.hash === '#' + target.id));
   }
   videos = [...current.querySelectorAll('video')];
-  bindVideoClicks();
   seek.max = +current.dataset.length * fps - 1;
   const frame = +current.dataset.key;
   display(frame);
