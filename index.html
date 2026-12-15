@@ -26,48 +26,34 @@
 
     <div class="wrap" id="screen">
       <nav aria-label="Select a scene">
-        <a href="#guide" aria-current="true">Street guide robot</a>
-        <a href="#dock">Waterfront dockyard</a>
-        <a href="#boulder">Indoor bouldering</a>
+        <a href="#dock" aria-current="true">1 · Waterfront camera fix</a>
+        <a href="#boulder">2 · Climbing foothold fix</a>
       </nav>
 
-      <article id="guide" data-key="96" data-start="0" data-length="8">
-        <h2>Can the guide robot steer past hazards cleanly?</h2>
+      <article id="dock" data-key="144" data-start="0" data-length="8">
+        <h2>Fixing cropped framing by editing the 3D camera</h2>
         <div class="triptych">
-          <figure><video muted playsinline loop controls preload="auto" poster="media/guide-reference.jpg" src="media/guide-reference.mp4" aria-label="8-second 3D reference showing the guide robot leading a blind pedestrian along tactile paving."></video>
-            <figcaption><b>3D scene plan</b>Guide robot tracks the tactile path and keeps clean clearance past street obstacles.</figcaption></figure>
-          <figure><video muted playsinline loop controls preload="auto" poster="media/guide-first.jpg" src="media/guide-first.mp4" aria-label="8-second first cut of the street guide robot."></video>
-            <figcaption><b>First cut</b>Initial cut loses spatial alignment between the pedestrian, cane, and obstacles.</figcaption></figure>
-          <figure><video muted playsinline loop controls preload="auto" poster="media/guide-revised.jpg" src="media/guide-revised.mp4" aria-label="8-second revised cut verified by dual human blind review."></video>
-            <figcaption><b>Revised cut (8s highlight)</b>Photorealistic continuity: robot, pedestrian, and white cane stay locked to 3D space.</figcaption></figure>
+          <figure><video muted playsinline loop controls preload="auto" poster="media/dock-reference.jpg?v=8s" src="media/dock-reference.mp4?v=8s" aria-label="8-second 3D reference of the waterfront dockyard shot."></video>
+            <figcaption><b>3D scene plan</b>Wide shot keeps the runner, shutter, parked cart, and both players by the rail in frame.</figcaption></figure>
+          <figure><video muted playsinline loop controls preload="auto" poster="media/dock-first.jpg?v=8s" src="media/dock-first.mp4?v=8s" aria-label="8-second first cut that crops out the cart and players."></video>
+            <figcaption><b>First cut · Defect</b>Camera zooms in too tight on the shutter and crops out the parked cart and background players.</figcaption></figure>
+          <figure><video muted playsinline loop controls preload="auto" poster="media/dock-revised.jpg?v=8s" src="media/dock-revised.mp4?v=8s" aria-label="8-second revised cut framing the entire dockyard layout cleanly."></video>
+            <figcaption><b>Revised cut · Fixed</b>After editing the 3D camera, the wide framing restores the runner, cart, and waterfront players together.</figcaption></figure>
         </div>
-        <p class="note"><strong>Focused 8-second repair highlight:</strong> Showing the exact repaired shot side-by-side — revising against the 3D scene keeps identity, lighting, and obstacle clearance coherent.</p>
-      </article>
-
-      <article id="dock" data-key="144" data-start="0" data-length="8" hidden>
-        <h2>Can the director keep the whole waterfront scene in frame?</h2>
-        <div class="triptych">
-          <figure><video muted playsinline loop controls preload="auto" poster="media/dock-reference.jpg" src="media/dock-reference.mp4" aria-label="8-second 3D reference of the waterfront dockyard shot."></video>
-            <figcaption><b>3D scene plan</b>Wide framing keeps the runner, shutter, parked cart, and players in one shot.</figcaption></figure>
-          <figure><video muted playsinline loop controls preload="auto" poster="media/dock-first.jpg" src="media/dock-first.mp4" aria-label="8-second first cut that crops out the cart and players."></video>
-            <figcaption><b>First cut</b>Camera drifts too close to the shutter and crops out the cart and players by the rail.</figcaption></figure>
-          <figure><video muted playsinline loop controls preload="auto" poster="media/dock-revised.jpg" src="media/dock-revised.mp4" aria-label="8-second revised cut framing the entire dockyard layout cleanly."></video>
-            <figcaption><b>Revised cut (8s highlight)</b>Pulled-back 3D framing restores the runner, parked cart, and waterfront players.</figcaption></figure>
-        </div>
-        <p class="note"><strong>Focused 8-second 3D camera repair:</strong> Editing the 3D camera trajectory restores the full spatial layout while keeping crisp golden-hour photorealism.</p>
+        <p class="note"><strong>What this solves (3D Camera Revision):</strong> Prompting alone failed to pull the camera back. Editing the 3D camera trajectory recovers all missing scene actors while preserving golden-hour photorealism.</p>
       </article>
 
       <article id="boulder" data-key="139" data-start="0" data-length="8" hidden>
-        <h2>Can the director fix foot placement on the climbing wall?</h2>
+        <h2>Fixing floating foot contact on the climbing wall</h2>
         <div class="triptych">
-          <figure><video muted playsinline loop controls preload="auto" poster="media/boulder-reference.jpg" src="media/boulder-reference.mp4" aria-label="8-second 3D reference of the climber planting her right foot on the yellow foothold."></video>
-            <figcaption><b>3D scene plan</b>Climber steps onto the higher yellow foothold before reaching the pink finish hold.</figcaption></figure>
-          <figure><video muted playsinline loop controls preload="auto" poster="media/boulder-first.jpg" src="media/boulder-first.mp4" aria-label="8-second first cut where her right foot floats off the wall."></video>
-            <figcaption><b>First cut</b>Posture compresses awkwardly and her right foot floats off the wall without a hold.</figcaption></figure>
-          <figure><video muted playsinline loop controls preload="auto" poster="media/boulder-revised.jpg" src="media/boulder-revised.mp4" aria-label="8-second revised cut where her right shoe locks onto the yellow hold."></video>
-            <figcaption><b>Revised cut (8s highlight)</b>Right shoe locks solidly onto the yellow foothold under the spotter’s watchful eye.</figcaption></figure>
+          <figure><video muted playsinline loop controls preload="auto" poster="media/boulder-reference.jpg?v=8s" src="media/boulder-reference.mp4?v=8s" aria-label="8-second 3D reference of the climber planting her right foot on the yellow foothold."></video>
+            <figcaption><b>3D scene plan</b>Climber plants her right foot firmly on the upper yellow hold while reaching upward.</figcaption></figure>
+          <figure><video muted playsinline loop controls preload="auto" poster="media/boulder-first.jpg?v=8s" src="media/boulder-first.mp4?v=8s" aria-label="8-second first cut where her right foot floats off the wall."></video>
+            <figcaption><b>First cut · Defect</b>Climber’s body compresses awkwardly and her right foot floats off the wall without touching a hold.</figcaption></figure>
+          <figure><video muted playsinline loop controls preload="auto" poster="media/boulder-revised.jpg?v=8s" src="media/boulder-revised.mp4?v=8s" aria-label="8-second revised cut where her right shoe locks onto the yellow hold."></video>
+            <figcaption><b>Revised cut · Fixed</b>Right shoe locks solidly onto the yellow foothold with natural climbing posture and clear spotter framing.</figcaption></figure>
         </div>
-        <p class="note"><strong>Focused 8-second contact repair:</strong> Comparing the first cut against its 3D trajectory lets the director isolate the missed foothold and reshoot a physically grounded climb.</p>
+        <p class="note"><strong>What this solves (Physical Contact Repair):</strong> Comparing the first cut against its 3D trajectory isolates the floating-foot contact error and reshoots a physically grounded climb.</p>
       </article>
 
       <div id="controls" role="group" aria-label="Synchronized playback">
