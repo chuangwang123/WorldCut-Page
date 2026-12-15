@@ -137,61 +137,61 @@
       <div class="results-grid">
         <div class="panel">
           <h3>Stage 1 · 3D Scene-Graph Directing</h3>
-          <p class="cap">Measures whether an AI director can execute every required 3D action trajectory and frame every shot cleanly on the same script.</p>
+          <p class="cap">Ranked by Full Actions completion (all scripted 3D trajectories and interactions verified in the scene), alongside joint Action + Camera framing.</p>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>Director</th>
-                  <th class="num">Action + Camera</th>
                   <th class="num">Full Actions</th>
+                  <th class="num">Action + Camera</th>
                 </tr>
               </thead>
               <tbody>
                 <tr class="highlight-row">
-                  <td><strong>Claude Opus 5.5</strong></td>
-                  <td class="num bar-cell"><div class="bar-row"><span><strong>25.0%</strong></span><span class="bar"><i style="width:100%"></i></span></div></td>
-                  <td class="num">33.3%</td>
+                  <td><strong>Gemini 4 Neon</strong></td>
+                  <td class="num bar-cell"><div class="bar-row"><span><strong>38.6%</strong></span><span class="bar"><i style="width:100%"></i></span></div></td>
+                  <td class="num">20.5%</td>
                 </tr>
                 <tr class="highlight-row">
-                  <td><strong>Gemini 4 Neon</strong></td>
-                  <td class="num bar-cell"><div class="bar-row"><span><strong>20.5%</strong></span><span class="bar"><i style="width:82%"></i></span></div></td>
-                  <td class="num"><strong>38.6%</strong></td>
+                  <td><strong>Claude Opus 5.5</strong></td>
+                  <td class="num bar-cell"><div class="bar-row"><span><strong>33.3%</strong></span><span class="bar"><i style="width:86%"></i></span></div></td>
+                  <td class="num"><strong>25.0%</strong></td>
                 </tr>
                 <tr class="highlight-row">
                   <td><strong>GPT-6.2 Astra</strong></td>
-                  <td class="num bar-cell"><div class="bar-row"><span><strong>13.0%</strong></span><span class="bar"><i style="width:52%"></i></span></div></td>
-                  <td class="num">21.7%</td>
+                  <td class="num bar-cell"><div class="bar-row"><span><strong>21.7%</strong></span><span class="bar"><i style="width:56%"></i></span></div></td>
+                  <td class="num">13.0%</td>
                 </tr>
                 <tr class="highlight-row">
                   <td><strong>GPT-6.2 Sol</strong></td>
-                  <td class="num bar-cell"><div class="bar-row"><span><strong>10.0%</strong></span><span class="bar"><i style="width:40%"></i></span></div></td>
-                  <td class="num">20.0%</td>
-                </tr>
-                <tr>
-                  <td><strong>Kimi K3</strong></td>
-                  <td class="num bar-cell"><div class="bar-row"><span>4.7%</span><span class="bar teal"><i style="width:19%"></i></span></div></td>
-                  <td class="num">11.6%</td>
+                  <td class="num bar-cell"><div class="bar-row"><span><strong>20.0%</strong></span><span class="bar"><i style="width:52%"></i></span></div></td>
+                  <td class="num">10.0%</td>
                 </tr>
                 <tr>
                   <td><strong>DeepSeek V4.1 Flash</strong></td>
-                  <td class="num bar-cell"><div class="bar-row"><span>2.7%</span><span class="bar teal"><i style="width:11%"></i></span></div></td>
-                  <td class="num">16.2%</td>
+                  <td class="num bar-cell"><div class="bar-row"><span>16.2%</span><span class="bar teal"><i style="width:42%"></i></span></div></td>
+                  <td class="num">2.7%</td>
+                </tr>
+                <tr>
+                  <td><strong>Kimi K3</strong></td>
+                  <td class="num bar-cell"><div class="bar-row"><span>11.6%</span><span class="bar teal"><i style="width:30%"></i></span></div></td>
+                  <td class="num">4.7%</td>
                 </tr>
                 <tr>
                   <td><strong>GLM 5.3 Flash</strong></td>
-                  <td class="num bar-cell"><div class="bar-row"><span>2.3%</span><span class="bar teal"><i style="width:9%"></i></span></div></td>
-                  <td class="num">6.8%</td>
+                  <td class="num bar-cell"><div class="bar-row"><span>6.8%</span><span class="bar teal"><i style="width:18%"></i></span></div></td>
+                  <td class="num">2.3%</td>
                 </tr>
                 <tr>
                   <td><strong>Grok 4.7</strong></td>
-                  <td class="num bar-cell"><div class="bar-row"><span>0.0%</span><span class="bar teal"><i style="width:0%"></i></span></div></td>
-                  <td class="num">4.5%</td>
+                  <td class="num bar-cell"><div class="bar-row"><span>4.5%</span><span class="bar teal"><i style="width:12%"></i></span></div></td>
+                  <td class="num">0.0%</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p class="panel-foot"><strong>How to read:</strong> <em>Full Actions</em> checks whether every scripted 3D motion and interaction completes in the scene; <em>Action + Camera</em> requires all actions and multi-shot camera framing to succeed together on the same film.</p>
+          <p class="panel-foot"><strong>How to read:</strong> <em>Full Actions</em> checks whether every scripted 3D motion and interaction completes in the scene; <em>Action + Camera</em> additionally requires every multi-shot camera framing check to pass on the same film.</p>
         </div>
 
         <div class="panel">
